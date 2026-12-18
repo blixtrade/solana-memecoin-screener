@@ -2,7 +2,7 @@
 
 Screen trending, new and boosted Solana memecoins from the terminal. Filter by liquidity, market cap, volume, age, price change and buyers, sort by anything, and refresh on a loop.
 
-![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/solana-memecoin-screener/)
+[![npm version](https://img.shields.io/npm/v/solana-memecoin-screener?color=14f195)](https://www.npmjs.com/package/solana-memecoin-screener) [![npm downloads](https://img.shields.io/npm/dm/solana-memecoin-screener)](https://www.npmjs.com/package/solana-memecoin-screener) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/solana-memecoin-screener/)
 
 > Free and open source, part of the [Blix Trade](https://github.com/blixtrade) toolkit. For the live version with AI ratings on every coin, wallet tracking and one-click trading at 0% fees, see **[BLIX, the Solana memecoin terminal](https://blixvip.com/solana-memecoin-screener?utm_source=github&utm_medium=readme&utm_campaign=solana-memecoin-screener)**.
 
@@ -18,10 +18,10 @@ Screen trending, new and boosted Solana memecoins from the terminal. Filter by l
 
 You need [Node.js](https://nodejs.org) 22 or newer. There is nothing else to install: no dependencies, no API keys.
 
-Run it straight from GitHub:
+Run it with npx (no install):
 
 ```bash
-npx -y github:blixtrade/solana-memecoin-screener --min-liq 20k --max-mcap 5m --sort chg1h
+npx -y solana-memecoin-screener --min-liq 20k --max-mcap 5m --sort chg1h
 ```
 
 Or clone it:
