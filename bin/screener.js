@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
 import { age, c, footer, main, parseArgs, pct, price, sleep, table, usd } from "../lib/core.js";
-import { load, parseAmount, parseDuration, screen, SORT_KEYS } from "../lib/screen.js";
+import { load, parseAmount, parseDuration, screen, SORT_KEYS, toCsv } from "../lib/screen.js";
 
 const HELP = `solana-memecoin-screener: filter live Solana memecoins from the terminal
 
@@ -28,6 +28,7 @@ Output:
   --limit <n>           Rows to show (default 25)
   --watch <seconds>     Refresh on a loop (minimum 15)
   --json                Print rows as JSON
+  --csv                 Print rows as RFC 4180 CSV
   --version             Print the installed version and exit
   --help                Show this help
 
@@ -42,7 +43,7 @@ const duration = (v) => (v === undefined ? undefined : parseDuration(v));
 const signed = (n) => (n === null ? c.dim("-") : n >= 0 ? c.green(pct(n)) : c.red(pct(n)));
 
 main(async () => {
-  const args = parseArgs(process.argv.slice(2), { booleans: ["json", "help", "pump-only", "version"] });
+  const args = parseArgs(process.argv.slice(2), { booleans: ["json", "csv", "help", "pump-only", "version"] });
   if (args.help) { console.log(HELP); return; }
   if (args.version) {
     const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url)));
@@ -74,6 +75,7 @@ main(async () => {
     const raw = await load(source, pages);
     const rows = screen(raw, filters);
     if (args.json) { console.log(JSON.stringify(rows, null, 2)); return; }
+    if (args.csv) { console.log(toCsv(rows)); return; }
     if (watch && process.stdout.isTTY) process.stdout.write("\x1b[2J\x1b[H");
     console.log(c.bold(`Solana memecoin screener`) + c.dim(`  ·  ${source}  ·  ${rows.length} of ${raw.length} pools match  ·  ${new Date().toLocaleTimeString("en-GB")}\n`));
     if (!rows.length) { console.log("Nothing matches these filters. Loosen one, or scan more with --pages."); return; }
@@ -97,5 +99,5 @@ main(async () => {
     await sleep(watch * 1000);
     try { await runOnce(); } catch (err) { console.error(c.red(`Refresh failed: ${err.message}`)); }
   }
-  if (!args.json) footer("/solana-memecoin-screener", "This screener with AI ratings on every coin, live");
+  if (!args.json && !args.csv) footer("/solana-memecoin-screener", "This screener with AI ratings on every coin, live");
 });

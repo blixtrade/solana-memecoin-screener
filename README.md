@@ -82,6 +82,7 @@ Output:
   --limit <n>           Rows to show (default 25)
   --watch <seconds>     Refresh on a loop (minimum 15)
   --json                Print rows as JSON
+  --csv                 Print rows as RFC 4180 CSV
   --version             Print the installed version and exit
   --help                Show this help
 
@@ -122,6 +123,9 @@ Pull requests are welcome, and first-timers are too. Pick an issue labelled [goo
 | [solana-bubble-map](https://github.com/blixtrade/solana-bubble-map) | Holder bubble map for any Solana or pump.fun token. |
 | [pump-fun-tracker](https://github.com/blixtrade/pump-fun-tracker) | Every new pump.fun launch on Solana, live in your terminal, the moment it is created. |
 | [solana-rug-checker](https://github.com/blixtrade/solana-rug-checker) | Rug pull scanner for Solana and pump.fun tokens. |
+| [bnb-rug-checker](https://github.com/blixtrade/bnb-rug-checker) | Rug pull & honeypot scanner for BNB Smart Chain (BSC / BEP-20) and Four.meme. |
+| [robinhood-rug-checker](https://github.com/blixtrade/robinhood-rug-checker) | Rug pull & bytecode scanner for Robinhood Chain (Mainnet 4663 & Testnet 46630). |
+| [multichain-rug-checker](https://github.com/blixtrade/multichain-rug-checker) | Universal 15+ chain rug scanner (ETH, BNB, Base, Arbitrum, Robinhood, Solana, Sui, TON). |
 | [solana-wallet-tracker](https://github.com/blixtrade/solana-wallet-tracker) | Follow any Solana wallets and see every memecoin buy and sell they make: token, size in SOL and USD, and a Solscan link. |
 | [solana-pnl-tracker](https://github.com/blixtrade/solana-pnl-tracker) | Profit and loss for any Solana wallet's memecoin trades, worked out from its on-chain transactions. |
 | [solana-whale-tracker](https://github.com/blixtrade/solana-whale-tracker) | Big buys and sells on any Solana token: net whale flow, every large trade with a Solscan link, and leaderboards of the wallets buying and dumping the most. |
@@ -140,7 +144,7 @@ This is research software, not financial advice. Memecoins are extremely volatil
 ```js
 import { load, screen, parseAmount } from "solana-memecoin-screener";
 
-const rows = await load("gecko", 2);
+const rows = await load("trending", 2);
 const top = screen(rows, { minLiq: parseAmount("25k"), sort: "vol", limit: 10 });
 console.log(top);
 ```

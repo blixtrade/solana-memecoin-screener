@@ -97,12 +97,22 @@ test("limit must be a positive integer and defaults only when omitted", () => {
 
 
 test("CLI rejects invalid limits before attempting network access", () => {
+  const bin = new URL("../bin/screener.js", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
   for (const value of ["-5", "0", "abc", "1.5"]) {
-    const result = spawnSync(process.execPath, ["bin/screener.js", "--limit", value], { encoding: "utf8", timeout: 5000 });
+    const result = spawnSync(process.execPath, [bin, "--limit", value], { encoding: "utf8", timeout: 5000 });
     assert.equal(result.status, 1, `--limit ${value}: ${result.stderr}`);
     assert.match(result.stderr, /--limit must be a positive integer/i);
   }
-  const missing = spawnSync(process.execPath, ["bin/screener.js", "--limit"], { encoding: "utf8", timeout: 5000 });
+  const missing = spawnSync(process.execPath, [bin, "--limit"], { encoding: "utf8", timeout: 5000 });
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /--limit must be a positive integer/i);
+});
+
+test("toCsv formats rows as RFC 4180 CSV", async () => {
+  const { toCsv } = await import("../lib/screen.js");
+  const csv = toCsv([row({ symbol: "WIF", name: 'dog, "hat"', mint: "Mint1", vol24h: 12345 })]);
+  const lines = csv.split("\n");
+  assert.equal(lines.length, 2);
+  assert.ok(lines[0].startsWith("symbol,name,mint,dex,"));
+  assert.ok(lines[1].includes('"dog, ""hat"""'));
 });
