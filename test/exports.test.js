@@ -13,4 +13,5 @@ test("programmatic entrypoint exports public API", () => {
   assert.ok("parseAmount" in api, "missing export parseAmount");
   assert.ok("SORT_KEYS" in api, "missing export SORT_KEYS");
   assert.ok("screen" in api, "missing export screen");
+  assert.ok("filterRows" in api, "missing export filterRows");
 });
