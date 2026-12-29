@@ -127,3 +127,24 @@ test("search matches anchored ticker and name independently", () => {
   assert.deepEqual(screen([cat, dog], { search: "cat" }).map(r => r.mint), ["C"]);
   assert.deepEqual(screen([cat, dog], { search: "^cat cat coin$" }), []);
 });
+
+for (const [source, map] of [
+  ["GeckoTerminal", (name, symbol) => geckoName(name, symbol)],
+  ["DexScreener", (name, symbol) => fromDexScreener({ baseToken: { name, symbol } })],
+]) {
+  test(`${source} truncation preserves whole Unicode code points`, () => {
+    const name = "N".repeat(63) + "🐸";
+    const symbol = "B".repeat(23) + "🐸";
+    const atLimit = map(name, symbol);
+    assert.equal(atLimit.name.isWellFormed(), true);
+    assert.equal(atLimit.symbol.isWellFormed(), true);
+    assert.equal(atLimit.name, name);
+    assert.equal(atLimit.symbol, symbol);
+    const over = map(name + "Z", symbol + "Z");
+    assert.equal(over.name, name);
+    assert.equal(over.symbol, symbol);
+    const ascii = map("N".repeat(65), "B".repeat(25));
+    assert.equal(ascii.name, "N".repeat(64));
+    assert.equal(ascii.symbol, "B".repeat(24));
+  });
+}
