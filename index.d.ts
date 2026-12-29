@@ -26,6 +26,7 @@ export declare function fromDexScreener(pair: unknown, now?: number): ScreenerRo
 export declare function load(source: string, pages?: number): Promise<ScreenerRow[]>;
 export declare function parseDuration(text: string): number;
 export declare function parseAmount(text: string): number;
+export declare function filterRows(rows: ScreenerRow[], filters?: ScreenFilters): ScreenerRow[];
 export declare function screen(rows: ScreenerRow[], filters?: ScreenFilters): ScreenerRow[];
 export declare function usd(value: number | null | undefined): string;
 export declare function price(value: number | null | undefined): string;
