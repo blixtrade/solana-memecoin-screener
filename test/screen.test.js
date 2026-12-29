@@ -116,3 +116,14 @@ test("toCsv formats rows as RFC 4180 CSV", async () => {
   assert.ok(lines[0].startsWith("symbol,name,mint,dex,"));
   assert.ok(lines[1].includes('"dog, ""hat"""'));
 });
+
+test("search matches anchored ticker and name independently", () => {
+  const dog = row({ mint: "D", symbol: "DOG", name: "Dog Coin" });
+  const cat = row({ mint: "C", symbol: "CAT", name: "Cat Coin" });
+  const unnamed = row({ mint: "U", symbol: "CAT", name: "" });
+  assert.deepEqual(screen([cat, dog], { search: "^cat$" }).map(r => r.mint), ["C"]);
+  assert.deepEqual(screen([cat, dog], { search: "^cat coin$" }).map(r => r.mint), ["C"]);
+  assert.deepEqual(screen([unnamed, dog], { search: "^cat$" }).map(r => r.mint), ["U"]);
+  assert.deepEqual(screen([cat, dog], { search: "cat" }).map(r => r.mint), ["C"]);
+  assert.deepEqual(screen([cat, dog], { search: "^cat cat coin$" }), []);
+});
