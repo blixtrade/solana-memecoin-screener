@@ -148,3 +148,12 @@ for (const [source, map] of [
     assert.equal(ascii.symbol, "B".repeat(24));
   });
 }
+
+test("filterRows returns every unique matching token before the display limit (#3)", async () => {
+  const { filterRows } = await import("../lib/screen.js");
+  const rows = Array.from({ length: 5 }, (_, i) => row({ mint: String(i), vol24h: i }));
+  rows.push(row({ mint: "4", pool: "shallow", liq: 1000 }), row({ mint: "filtered", liq: 10 }));
+  const filters = { minLiq: 100, limit: 2 };
+  assert.deepEqual(filterRows(rows, filters).map(r => r.mint), ["4", "3", "2", "1", "0"]);
+  assert.deepEqual(screen(rows, filters).map(r => r.mint), ["4", "3"]);
+});
