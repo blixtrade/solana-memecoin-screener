@@ -1,0 +1,9 @@
+{
+  "data": [
+    { "attributes": { "address": "last" }, "relationships": { "base_token": { "data": { "id": "solana_B" } } } }
+  ],
+  "included": [
+    { "id": "solana_A", "attributes": { "symbol": "WRONG" } },
+    { "id": "solana_B", "attributes": { "symbol": "BETA", "address": "BetaMint" } }
+  ]
+}
