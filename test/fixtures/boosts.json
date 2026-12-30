@@ -1,0 +1,5 @@
+[
+  { "chainId": "other", "tokenAddress": "skip" },
+  { "chainId": "solana", "tokenAddress": "mint0" },
+  { "chainId": "solana", "tokenAddress": "mint0" }
+]
