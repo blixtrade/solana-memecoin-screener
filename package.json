@@ -1,6 +1,6 @@
 {
   "name": "solana-memecoin-screener",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Solana memecoin screener for the terminal: trending, new and boosted tokens filtered by liquidity, market cap, volume, age and buyers.",
   "type": "module",
   "bin": {
